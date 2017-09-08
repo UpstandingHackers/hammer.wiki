@@ -448,7 +448,7 @@ You must implement `validate_rule` yourself.
 
 Defines a parser `rule` with definition `def`, validation function
 `validate_rule`, and action `act_rule`.  The validation function is executed
-*before* the action.  This is precisely equivalent to:
+*after* the action.  This is precisely equivalent to:
 
     HParser *rule = h_attr_bool(h_action(def, act_ ## rule, NULL), validate_ ## rule, NULL)
 
@@ -458,7 +458,7 @@ You must implement `validate_rule` and `act_rule` yourself.
 
 Defines a parser `rule` with definition `def`, validation function
 `validate_rule`, and action `act_rule`.  The validation function is executed
-*after* the action.  This is precisely equivalent to:
+*before* the action.  This is precisely equivalent to:
 
     HParser *rule = h_action(h_attr_bool(def, validate_ ## rule, NULL), act_ ## rule, NULL)
 
@@ -487,7 +487,7 @@ You must implement `validate_rule` yourself.
 
 Defines a parser `rule` with definition `def`, validation function
 `validate_rule`, and action `act_rule`.  The validation function is executed
-*before* the action; both are provided `data` when invoked.  This is precisely
+*after* the action; both are provided `data` when invoked.  This is precisely
 equivalent to:
 
     HParser *rule =  h_attr_bool(h_action(def, act_ ## rule, data), validate_ ## rule, data)
@@ -498,7 +498,7 @@ You must implement `validate_rule` and `act_rule` yourself.
 
 Defines a parser `rule` with definition `def`, validation function
 `validate_rule`, and action `act_rule`.  The validation function is executed
-*after* the action; both are provided `data` when invoked.  This is precisely
+*before* the action; both are provided `data` when invoked.  This is precisely
 equivalent to:
 
     HParser *rule =  h_action(h_attr_bool(def, validate_ ## rule, data), act_ ## rule, data)
